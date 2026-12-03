@@ -1,0 +1,1 @@
+# floaty-rating-guide
