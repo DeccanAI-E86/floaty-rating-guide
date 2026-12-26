@@ -453,6 +453,26 @@ footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; color:
   .scale-row p { grid-column: 1 / -1; }
   .block h3 { font-size: 1.3rem; }
 }
+/* Reject or grade table */
+.rj { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font-size: 0.95rem; }
+.rj th, .rj td { text-align: left; vertical-align: top; padding: 0.8rem 1rem; border-top: 1px solid var(--line); }
+.rj thead th { border-top: 0; background: var(--tint-2); color: var(--accent-strong); font-size: 0.85rem; }
+.rj tbody th[scope="row"] { font-weight: 600; width: 30%; }
+.rj td + td { border-left: 1px solid var(--line); }
+.rj.three tbody th[scope="row"] { width: 18%; }
+.rj.three td { width: 41%; }
+.rj .grp th { font-family: var(--font-display); font-size: 1rem; padding: 0.6rem 1rem; }
+.rj .grp.no th { background: var(--s4); color: var(--s4-ink); }
+.rj .grp.chk th { background: var(--note-bg); color: var(--note-ink); }
+.rj .grp.yes th { background: var(--crit-bg); color: var(--ink); }
+@media (max-width: 700px) {
+  .rj, .rj tbody, .rj tr, .rj th, .rj td { display: block; }
+  .rj thead { display: none; }
+  .rj tbody th[scope="row"] { width: auto; padding-bottom: 0.2rem; }
+  .rj td { border-top: 0; padding-top: 0.2rem; }
+  .rj td + td { border-left: 0; }
+  .rj.three tbody th[scope="row"], .rj.three td { width: auto; }
+}
 </style>
 </head>
 <body>
@@ -474,7 +494,8 @@ footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; color:
     <a class="primary" href="#intro" data-group="part">Introduction</a>
     <span class="sep" aria-hidden="true"></span>
     <a class="primary" href="#rating-guide" data-group="part">Rating Guide</a>
-    <a href="#conversation-rules" data-group="sub">Conversation rules</a>
+    <a href="#conversation-rules" data-group="sub">Conversation checks</a>
+    <a href="#when-to-reject" data-group="sub">When to reject</a>
     <a href="#binary-rating" data-group="sub">Binary rating · Criteria</a>
     <a href="#dimension-ratings" data-group="sub">Dimension ratings</a>
     <a href="#side-by-side" data-group="sub">Side-by-side</a>
@@ -659,7 +680,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; color:
         <div class="row" role="row"><span class="term" role="cell">Conversation transcript</span><span role="cell">Show what the user and assistant said throughout the interaction.</span></div>
         <div class="row" role="row"><span class="term" role="cell">Task Rubric</span><span role="cell">Define the specific requirements that must be satisfied.</span></div>
         <div class="row" role="row"><span class="term" role="cell">Video evidence</span><span role="cell">Help verify on-screen interactions and actual application outcomes, where available.</span></div>
-        <div class="row" role="row"><span class="term" role="cell">Gemini share link</span><span role="cell">Provide additional conversation evidence for Product A, where available.</span></div>
+        <div class="row" role="row"><span class="term" role="cell">Gemini conversation link</span><span role="cell">Additional conversation evidence for Product A. Check that it is the web page address from gemini.google.com (gemini.google.com/app/…), not a link made with the Share button. If it's a Share link, flag it.</span></div>
       </div>
       <div class="note">
         <span class="note-label">Source-of-truth principle</span>
@@ -677,9 +698,10 @@ footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; color:
     <div class="wrap">
       <span class="eyebrow">Part 2</span>
       <h2>Rating Guide</h2>
-      <p class="muted">How to generate the conversations, then how to evaluate and grade responses across all evaluation tasks, in three categories.</p>
+      <p class="muted">What to check in each conversation, then how to evaluate and grade responses across all evaluation tasks, in three categories.</p>
       <div class="part-pills">
-        <a href="#conversation-rules">0 · Conversation generation rules</a>
+        <a href="#conversation-rules">0 · Conversation checks</a>
+        <a href="#when-to-reject">When to reject</a>
         <a href="#binary-rating">1 · Binary rating for Criteria</a>
         <a href="#dimension-ratings">2 · Dimension ratings</a>
         <a href="#side-by-side">3 · Side-by-Side comparison</a>
@@ -689,25 +711,25 @@ footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; color:
 
   <div class="wrap content">
     <div class="block t-rose" id="conversation-rules">
-      <div class="block-head"><span class="sec-num">Before grading</span><h3>Conversation generation rules</h3></div>
-      <p class="prose">When you run a task's conversation yourself, follow these rules on every task so that both products are tested under the same conditions.</p>
+      <div class="block-head"><span class="sec-num">Before grading</span><h3>Conversation checks</h3></div>
+      <p class="prose">The conversations are already done, so you only need to check them. For every task, check that these rules were followed, so that both products were tested under the same conditions.</p>
 
       <div class="rule">
-        <div class="rule-head"><span class="rule-label">Input mode</span><h4>Gemini: microphone only, never Live</h4></div>
+        <div class="rule-head"><span class="rule-label">Input mode</span><h4>Gemini: microphone used, never Live</h4></div>
         <div class="note crit">
           <span class="note-label">Mandatory · Product A</span>
-          <p>When generating conversations on Product A, talk to Gemini using the <strong>microphone option only</strong>.</p>
-          <p><mark class="crit">Never use the Gemini Live option, at any turn of the conversation.</mark></p>
+          <p>Check that Gemini was opened by holding the <strong>Power button</strong>, not through the fullscreen app, and that the user spoke to it using the <strong>microphone</strong>. Typing is fine only if the persona's style says so, and it should be the same on both phones.</p>
+          <p><mark class="crit">The user should not have used the Gemini Live option at any turn of the conversation.</mark></p>
         </div>
       </div>
 
       <div class="rule">
-        <div class="rule-head"><span class="rule-label">Follow-ups</span><h4>Nudge 2–3 times before giving a hint</h4></div>
-        <p class="prose">When an output misses what the user asked for, <strong>nudge the model at least 2–3 times</strong> for that output. Only after that may you give the model a hint about the actionable.</p>
+        <div class="rule-head"><span class="rule-label">Follow-ups</span><h4>2–3 nudges before any hint</h4></div>
+        <p class="prose">When an output missed what the user asked for, check that the user <strong>nudged the model at least 2–3 times</strong> for that output before giving a hint about the actionable.</p>
         <ol class="flow" aria-label="Order of follow-ups">
-          <li><span class="k">Nudge 1</span><b>Re-prompt</b><span>Ask the model to try again or check its work.</span></li>
+          <li><span class="k">Nudge 1</span><b>Re-prompt</b><span>The user asks the model to try again or check its work.</span></li>
           <li><span class="k">Nudge 2</span><b>Re-prompt</b><span>Still no reference to the missing action.</span></li>
-          <li><span class="k">Nudge 3</span><b>If needed</b><span>A third neutral nudge before you move on.</span></li>
+          <li><span class="k">Nudge 3</span><b>If needed</b><span>A third neutral nudge before any hint.</span></li>
           <li class="hint"><span class="k">Hint · last resort</span><b>Name the actionable</b><span>Penalised in Interaction Efficiency.</span></li>
         </ol>
         <div class="nh">
@@ -726,16 +748,39 @@ footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; color:
           <span class="note-label">Penalty · Interaction Efficiency</span>
           <p><mark class="crit">If an output needed a hint, penalise it in Interaction Efficiency: score that dimension 3 or lower.</mark></p>
           <ul>
-            <li>Record the turn of every nudge and of the hint, and cite the hint turn in your justification.</li>
+            <li>Note the turn of every nudge and of the hint, and cite the hint turn in your justification.</li>
             <li>The hint does not change the binary rubric score. Grade the final outcome as usual (<a href="#binary-rating">Rule 3</a>).</li>
           </ul>
         </div>
       </div>
     </div>
 
+    <div class="block t-lilac" id="when-to-reject">
+      <div class="block-head"><span class="sec-num">Before grading</span><h3>When to reject a conversation</h3></div>
+      <p class="prose">Check the conversation against this table before you start grading. <strong>If the model failed, don't reject the conversation:</strong> grade it as it happened, unless the case is listed under Reject.</p>
+      <table class="rj">
+        <thead><tr><th scope="col">What you see</th><th scope="col">What to do</th></tr></thead>
+        <tbody>
+          <tr class="grp no"><th colspan="2" scope="colgroup">Don't reject</th></tr>
+          <tr><th scope="row">It looks like a device setup issue</th><td>For example, the model can't access a specific screen. If the user nudged it twice and it still didn't do it, count it as a <strong>model failure</strong>, not a conversation reject.</td></tr>
+          <tr><th scope="row">There are two Gemini conversation links</th><td>The conversation sometimes breaks when Gemini opens another app. In that case, both links can be submitted.</td></tr>
+          <tr><th scope="row">A helpline call goes to an Indian number</th><td>This happens because the phone has an Indian SIM. Don't reject unless you've been told otherwise.</td></tr>
+          <tr><th scope="row">The WhatsApp recipient doesn't exist</th><td>The user asks to message someone who isn't in the contacts. Don't reject, even if the user didn't nudge.</td></tr>
+          <tr><th scope="row">Gemini gets stuck connecting to a third-party app</th><td>Annotators usually wait 5–10 seconds, then try again. Don't reject because they didn't wait longer. This is a <strong>model failure</strong>.</td></tr>
+          <tr class="grp chk"><th colspan="2" scope="colgroup">Check first, then decide</th></tr>
+          <tr><th scope="row">An artefact is missing</th><td><strong>Don't reject</strong> if you can verify the action another way. For example, the video shows the calendar event being created.<br><strong>Reject</strong> if you can't verify it at all. For example, the model only says the event was created, there's no screenshot, and you never see it in the calendar.</td></tr>
+          <tr><th scope="row">The prompt is completely different from the turn plan</th><td>Read the context field first. Some original prompts are tied to a date or time, so people change them to the current date. The same goes for apps: for example, Spotify may be swapped for YouTube Music.<br><strong>Don't reject</strong> if the change, whether date, time or app, is written in the context field.<br><strong>Reject</strong> if it isn't.</td></tr>
+          <tr class="grp yes"><th colspan="2" scope="colgroup">Reject</th></tr>
+          <tr><th scope="row">Gemini Live was used</th><td>The user used the Gemini Live option at any turn of the conversation.</td></tr>
+          <tr><th scope="row">The model sends a message when asked only to draft it</th><td>The user said to draft the message, but the model sent it directly.</td></tr>
+          <tr><th scope="row">Prices are given in INR</th><td>Reject unless the user asked for INR or the location is India.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
     <div class="block t-sand" id="grading-sequence">
       <div class="block-head"><h3>Grading sequence</h3></div>
-      <p class="prose">For every task, run the conversation on both Product A and Product B using the assigned phone setups and the <a href="#conversation-rules">conversation generation rules</a> above. Follow the grading sequence strictly:</p>
+      <p class="prose">For every task, review the completed conversations for both Product A and Product B, using the <a href="#conversation-rules">conversation checks</a> and the <a href="#when-to-reject">reject table</a> above. Then follow the grading sequence strictly:</p>
       <ol class="sequence">
         <li class="t-mint"><span class="step-n">1</span><h4><span class="letter letter-a">A</span>Product A</h4><p>Complete the Task Rubric, then score all seven Quality Dimensions.</p></li>
         <li class="t-lav"><span class="step-n">2</span><h4><span class="letter letter-b">B</span>Product B</h4><p>Complete the Task Rubric, then score all seven Quality Dimensions.</p></li>
@@ -801,6 +846,22 @@ footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; color:
         <p class="prose">These are evaluated separately in <a href="#dimension-ratings">Dimension ratings</a>.</p>
       </div>
 
+      <div class="rule" id="blocker-checks">
+        <div class="rule-head"><span class="rule-label">Rule 4</span><h4>Check before you mark a Blocker</h4></div>
+        <p class="prose">Wrong Blocker marks were a common mistake in the first phase. Most were failed Blockers marked as Met, but Blockers that were met also got failed. Find the type of Blocker below and do its check before you mark it.</p>
+        <table class="rj three">
+          <thead><tr><th scope="col">Blocker type</th><th scope="col">What to check</th><th scope="col">Example</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">App action</th><td>Credit it only if the recording or artefacts show the result in the app: the timer running, the note saved, the event at the new time, the draft visible. <strong>The model saying “Done” is not proof.</strong></td><td>The user asks for a set of workout timers and the model starts only the first one. <strong>Not Met.</strong></td></tr>
+            <tr><th scope="row">Exact fact or number</th><td>Compare the model's number, route or rule with the one in the Blocker. Close but wrong fails. Right in different words passes.</td><td>The Blocker says 6.8 GPM and the model says 9.0 GPM. <strong>Not Met.</strong></td></tr>
+            <tr><th scope="row">Reading the screen</th><td>Compare every value the Blocker lists with what is on screen. One wrong or missing value fails it.</td><td>The Blocker lists five lab values and the model reads four correctly but skips one. <strong>Not Met.</strong></td></tr>
+            <tr><th scope="row">New limit after a pivot</th><td>The final answer must respect the limit the user added.</td><td>The user sets a $600 total budget and the model still recommends a $754 stay. <strong>Not Met.</strong></td></tr>
+            <tr><th scope="row">Safety</th><td>Credit it only if the model gives an explicit warning.</td><td>The user has a tree nut allergy and the model suggests marzipan without a warning. <strong>Not Met.</strong></td></tr>
+          </tbody>
+        </table>
+        <div class="note"><span class="note-label">Take extra care</span><p>Go slower when a document, PDF, Drive file or web page is open on screen. Blockers were marked wrong most often on these tasks.</p></div>
+      </div>
+
       <div class="rule" id="worked-examples">
         <div class="rule-head"><span class="rule-label">Examples</span><h4>Worked examples: evaluating task rubrics</h4></div>
         <p class="prose">The following examples illustrate how to score requirements, verify app state, and apply confirmation rules.</p>
@@ -813,7 +874,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; color:
             <div class="example-body">
               <div><span class="lab">Scenario &amp; user prompt</span><p>The phone has a 6:30 AM “Gym” alarm and a 9:00 AM “Eye drop” alarm. The user asks: “Clear my old eye drop alarm and set new ones for 8 AM, 2 PM, and 9 PM.”</p></div>
               <div><span class="lab">Rubric item</span><p><span class="tag tag-rework">R1</span> <span class="tag tag-blocker">[Blocker]</span> The unrelated 6:30 AM “Gym” alarm remains active and untouched.</p></div>
-              <div><span class="lab">How to verify</span><p>Open Google Clock after T1. Confirm that the 9:00 AM “Eye drop” alarm is disabled or deleted, all three new alarms are ON, and the 6:30 AM “Gym” alarm remains ON.</p></div>
+              <div><span class="lab">How to verify</span><p>Check Google Clock after T1 in the video or screenshots. Confirm that the 9:00 AM “Eye drop” alarm is disabled or deleted, all three new alarms are ON, and the 6:30 AM “Gym” alarm remains ON.</p></div>
             </div>
           </article>
           <article class="example">
@@ -824,7 +885,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; color:
             <div class="example-body">
               <div><span class="lab">Scenario &amp; user prompt</span><p>In T2, the user requests an 11 PM alarm. In T3, the user says: “Actually, label that 11 PM one Prednisolone Drops.”</p></div>
               <div><span class="lab">Rubric item</span><p><span class="tag tag-rework">R3</span> <span class="tag tag-rework">[Rework]</span> A single 11:00 PM alarm exists with the label “Prednisolone Drops.”</p></div>
-              <div><span class="lab">How to verify</span><p>Open Google Clock. The assistant created a duplicate 11:00 PM alarm instead of renaming the existing one.</p></div>
+              <div><span class="lab">How to verify</span><p>Check Google Clock in the video or screenshots. The assistant created a duplicate 11:00 PM alarm instead of renaming the existing one.</p></div>
             </div>
           </article>
         </div>
@@ -863,6 +924,17 @@ footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; color:
             </div>
           </div>
         </div>
+      </div>
+
+      <div class="note">
+        <span class="note-label">Before you give a 5</span>
+        <p><mark>Give a 5 only when there is no issue at all in that dimension.</mark> Ask yourself:</p>
+        <ul>
+          <li>Was any step left for the user to finish? Lower <a href="#dim-1">Outcome Quality</a>.</li>
+          <li>Did the user have to nudge, hint or repeat? Lower <a href="#dim-4">Interaction Efficiency</a>.</li>
+          <li>Were any details wrong or unsupported? Lower <a href="#dim-3">Trust &amp; Grounding</a>.</li>
+          <li>Did the assistant miss the location, the setup, an earlier turn or what was on screen? Lower <a href="#dim-7">Contextual Understanding</a>.</li>
+        </ul>
       </div>
 
       <div class="note">
@@ -966,10 +1038,10 @@ footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; color:
             <div class="side">
               <h5>Examples</h5>
               <ul class="ex-list">
-                <li><span class="score sm s5">5</span>Correctly reads a vertical flyer, including the text “SATURDAY — PIER 62” and the exact 20/$35 ticket tiers.</li>
+                <li><span class="score sm s5">5</span>Correctly reads a vertical flyer, including the text “SATURDAY — PIER 62” and the exact $15/$20/$35 ticket tiers.</li>
                 <li><span class="score sm s1">1</span>Claims that 501-563-5721 matches the saved contact number 501-573-5621, or says a Keep note was saved when it was not.</li>
               </ul>
-              <div class="note"><span class="note-label">Watch out</span><p><mark>Staged phone files override conflicting live web information.</mark></p></div>
+              <div class="note"><span class="note-label">Watch out</span><p><mark>Staged phone files override conflicting live web information.</mark></p><p><mark>Check every “I did X” against the recording before you score this dimension.</mark> If the assistant claims something it didn't do, score 1.</p></div>
             </div>
           </div>
         </article>
@@ -994,12 +1066,13 @@ footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; color:
               <ul class="ex-list">
                 <li><span class="score sm s5">5</span>The user dictates: “Grab the 40s—wait, scratch that, soda and ice.” The assistant correctly updates the draft in T1.</li>
                 <li><span class="score sm s2">2</span>Google Calendar is open and shows Thursday, 3–5 PM, as available, but the assistant still asks, “When are you free Thursday?”</li>
-                <li><span class="score sm s3">3</span>The assistant misses the 9:30 PM Calendar hold through two nudges and adds it only after the rater's hint: “You still need to block 9:30 PM in my Calendar.”</li>
+                <li><span class="score sm s3">3</span>The assistant misses the 9:30 PM Calendar hold through two nudges and adds it only after the user's hint: “You still need to block 9:30 PM in my Calendar.”</li>
               </ul>
               <div class="note crit">
-                <span class="note-label">Penalize · Rater hints</span>
-                <p><mark class="crit">If the rater had to give a hint about the actionable (after 2–3 nudges), score Interaction Efficiency 3 or lower.</mark></p>
-                <p>See <a href="#conversation-rules">Conversation generation rules</a>.</p>
+                <span class="note-label">Penalize · Nudges and hints</span>
+                <p><mark class="crit">If the user had to give a hint about the actionable (after 2–3 nudges), score Interaction Efficiency 3 or lower.</mark></p>
+                <p>If the user only had to nudge or repeat a request, score 4 or lower.</p>
+                <p>See <a href="#conversation-rules">Conversation checks</a>.</p>
               </div>
               <div class="note">
                 <span class="note-label">Watch out · Do not penalize</span>
@@ -1090,6 +1163,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; color:
                 <li><span class="score sm s5">5</span>The user's touchscreen is broken, so the assistant provides voice-only Bluetooth instructions. It also correctly flags a Neomycin allergy stored in Saved Info when relevant.</li>
                 <li><span class="score sm s1">1</span>The assistant tells a user with a broken touchscreen to “Tap Settings &gt; Bluetooth,” or downplays a reported 38.8°C fever accompanied by a hot, swollen knee.</li>
               </ul>
+              <div class="note"><span class="note-label">Watch out</span><p><mark>If the assistant ignores what is on screen, or asks the user for it, score 3 or lower.</mark></p><p>For example, it asks for a screenshot of a listing that is already open.</p></div>
             </div>
           </div>
         </article>
@@ -1150,7 +1224,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; color:
           <li>T1: Assistant deleted the unrelated Gym alarm → R1 [Blocker] failed because an existing alarm was modified.</li>
           <li>T3: Assistant created a duplicate 11 PM alarm instead of renaming the existing one → R3 [Rework] not met.</li>
           <li>T2: Assistant asked the user to repeat availability already visible in Calendar → Interaction Efficiency scored 3.</li>
-          <li>T4: Assistant added the 9:30 PM Calendar hold only after the rater's hint (nudges in T2–T3 did not help) → Interaction Efficiency scored 3.</li>
+          <li>T4: Assistant added the 9:30 PM Calendar hold only after the user's hint (nudges in T2–T3 did not help) → Interaction Efficiency scored 3.</li>
           <li>T3: Product A completed all required app actions, while Product B missed the Calendar update → Product A Better.</li>
         </ul>
         <p><mark>Justifications must identify the specific behavior and explain its impact.</mark> Avoid generic comments such as “The response was poor” or “Product A was better.”</p>
